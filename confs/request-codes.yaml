@@ -28,6 +28,9 @@ sensor:
     sub_cool_temp:
       id: sub_cool_temp
       name: ${sub_cool_temp}
+    t63hs_condensing_temp:
+      id: t63hs_condensing_temp
+      name: ${t63hs_condensing_temp}
     fan_speed:
       id: fan_speed
       name: ${fan_speed}
