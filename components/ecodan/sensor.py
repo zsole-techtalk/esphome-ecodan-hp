@@ -380,6 +380,24 @@ CONFIG_SCHEMA = cv.Schema(
             # device_class=DEVICE_CLASS_FREQUENCY,
             state_class=STATE_CLASS_MEASUREMENT,
         ),
+        cv.Optional("lev_a_opening"): sensor.sensor_schema(
+            icon="mdi:valve",
+            accuracy_decimals=0,
+            entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+            state_class=STATE_CLASS_MEASUREMENT,
+        ),
+        cv.Optional("lev_b_opening"): sensor.sensor_schema(
+            icon="mdi:valve",
+            accuracy_decimals=0,
+            entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+            state_class=STATE_CLASS_MEASUREMENT,
+        ),
+        cv.Optional("lev_c_opening"): sensor.sensor_schema(
+            icon="mdi:valve",
+            accuracy_decimals=0,
+            entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+            state_class=STATE_CLASS_MEASUREMENT,
+        ),
         cv.Optional("pump_speed"): sensor.sensor_schema(
             icon="mdi:gauge",
             state_class=STATE_CLASS_MEASUREMENT
@@ -406,5 +424,14 @@ async def to_code(config):
         if id and id.type == sensor.Sensor:
             sens = await sensor.new_sensor(conf)
             cg.add(hp.register_sensor(sens, key))
-            if key in ["compressor_starts", "discharge_temp", "ou_liquid_pipe_temp", "ou_two_phase_pipe_temp", "fan_speed"]:
+             if key in [
+                "compressor_starts",
+                "discharge_temp",
+                "ou_liquid_pipe_temp",
+                "ou_two_phase_pipe_temp",
+                "fan_speed",
+                "lev_a_opening",
+                "lev_b_opening",
+                "lev_c_opening",
+            ]:
                 cg.add(hp.enable_request_code_sensors())
