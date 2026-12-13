@@ -424,7 +424,7 @@ async def to_code(config):
         if id and id.type == sensor.Sensor:
             sens = await sensor.new_sensor(conf)
             cg.add(hp.register_sensor(sens, key))
-             if key in [
+            if key in [
                 "compressor_starts",
                 "discharge_temp",
                 "ou_liquid_pipe_temp",
