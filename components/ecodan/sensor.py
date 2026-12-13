@@ -373,6 +373,13 @@ CONFIG_SCHEMA = cv.Schema(
             device_class=DEVICE_CLASS_TEMPERATURE,
             state_class=STATE_CLASS_MEASUREMENT,
         ),
+        cv.Optional("t63hs_condensing_temp"): sensor.sensor_schema(
+            unit_of_measurement=UNIT_CELSIUS,
+            icon="mdi:coolant-temperature",
+            accuracy_decimals=1,
+            device_class=DEVICE_CLASS_TEMPERATURE,
+            state_class=STATE_CLASS_MEASUREMENT,
+        ),
         cv.Optional("fan_speed"): sensor.sensor_schema(
             unit_of_measurement=UNIT_REVOLUTIONS_PER_MINUTE,
             icon="mdi:fan",
@@ -433,5 +440,6 @@ async def to_code(config):
                 "lev_a_opening",
                 "lev_b_opening",
                 "lev_c_opening",
+                "t63hs_condensing_temp",
             ]:
                 cg.add(hp.enable_request_code_sensors())
