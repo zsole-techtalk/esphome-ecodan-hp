@@ -331,6 +331,16 @@ namespace ecodan
         static unsigned long last_svc_request_time = 0;
 
         if (this->shadow_connected() && this->requestCodesEnabled && activeRequestCode != Status::REQUEST_CODE::NONE) {
+            if (!levRequestCodesEnabled &&
+                (activeRequestCode == Status::REQUEST_CODE::LEV_A_OPENING ||
+                 activeRequestCode == Status::REQUEST_CODE::LEV_B_OPENING ||
+                 activeRequestCode == Status::REQUEST_CODE::LEV_C_OPENING)) {
+            
+                ESP_LOGD(TAG, "LEV request cancelled because LEV polling is disabled");
+                activeRequestCode = Status::REQUEST_CODE::NONE;
+                activeRequestCodeRetries = 0;
+                return true;
+            }
             unsigned long current_time = millis();
             if (current_time - last_svc_request_time >= REQUEST_RETRY_INTERVAL) {
                 
