@@ -80,6 +80,10 @@ namespace ecodan
             requestCodesEnabled = enable;
         }
 
+        void enable_lev_request_codes(bool enable) {
+            levRequestCodesEnabled = enable;
+        }
+
         // exposed as external component commands
         void set_ignore_slave_cmd(bool ignoreCmds) { ignoreSlaveCMDs = ignoreCmds; };
         void set_room_temperature(float value, esphome::ecodan::Zone zone);
@@ -144,6 +148,8 @@ namespace ecodan
         
         bool hasRequestCodeSensors = false;
         bool requestCodesEnabled = true;
+        bool levRequestCodesEnabled = false;
+
         Status::REQUEST_CODE activeRequestCode = Status::REQUEST_CODE::NONE;
         uint8_t activeRequestCodeRetries = 0;
 
