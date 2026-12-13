@@ -126,6 +126,20 @@ namespace ecodan
                             status.RcFanSpeedRpm = res.get_int16_v2(4);
                             publish_state("fan_speed", static_cast<float>(status.RcFanSpeedRpm));
                         break;
+                        case Status::REQUEST_CODE::LEV_A_OPENING:
+                            status.RcLevAOpening = res.get_uint16_v2(4);
+                            publish_state("lev_a_opening", static_cast<float>(status.RcLevAOpening));
+                        break;
+
+                        case Status::REQUEST_CODE::LEV_B_OPENING:
+                            status.RcLevBOpening = res.get_uint16_v2(4);
+                            publish_state("lev_b_opening", static_cast<float>(status.RcLevBOpening));
+                        break;
+
+                        case Status::REQUEST_CODE::LEV_C_OPENING:
+                            status.RcLevCOpening = res.get_uint16_v2(4);
+                            publish_state("lev_c_opening", static_cast<float>(status.RcLevCOpening));
+                        break;
 
                         default:
                         break;
