@@ -31,6 +31,15 @@ sensor:
     fan_speed:
       id: fan_speed
       name: ${fan_speed}
+    lev_a_opening:
+      id: lev_a_opening
+      name: ${lev_a_opening}
+    lev_b_opening:
+      id: lev_b_opening
+      name: ${lev_b_opening}
+    lev_c_opening:
+      id: lev_c_opening
+      name: ${lev_c_opening}
 
 switch:
   - platform: template
@@ -44,3 +53,14 @@ switch:
     turn_off_action:
       - lambda: |-
          id(ecodan_instance).enable_request_codes(false);
+  - platform: template
+    name: LEV service codes enabled
+    id: heatpump_switch_lev_service_codes_enabled
+    restore_mode: RESTORE_DEFAULT_OFF
+    optimistic: true
+    turn_on_action:
+      - lambda: |-
+          id(ecodan_instance).enable_lev_request_codes(true);
+    turn_off_action:
+      - lambda: |-
+          id(ecodan_instance).enable_lev_request_codes(false);
