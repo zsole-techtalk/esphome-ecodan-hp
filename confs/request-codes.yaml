@@ -52,7 +52,7 @@ switch:
           id(ecodan_instance).enable_request_codes(true);
     turn_off_action:
       - lambda: |-
-         id(ecodan_instance).enable_request_codes(false);
+          id(ecodan_instance).enable_request_codes(false);
   - platform: template
     name: LEV service codes enabled
     id: heatpump_switch_lev_service_codes_enabled
