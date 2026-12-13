@@ -7,7 +7,7 @@ light:
     internal: true
     channel_colors: GRB
     pin: ${led_gpio_pin}
-    num_leds: 4
+    num_leds: 1
     chipset: ws2812
     restore_mode: ALWAYS_OFF
     effects:
