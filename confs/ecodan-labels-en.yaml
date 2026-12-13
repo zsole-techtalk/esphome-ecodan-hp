@@ -130,6 +130,9 @@ substitutions:
   super_heat_temp: Discharge Superheat Temp
   sub_cool_temp: Subcooling Temp
   fan_speed: Fan Speed
+  lev_a_opening: LEV A Opening
+  lev_b_opening: LEV B Opening
+  lev_c_opening: LEV C Opening
   # short cycle translations
   status_short_cycle_lockout: 'Short-Cycle: Lockout'
   minimum_compressor_on_time: 'Short-Cycle: Minimum On-Time'
