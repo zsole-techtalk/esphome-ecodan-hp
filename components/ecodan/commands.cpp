@@ -237,24 +237,34 @@ namespace ecodan
         Message{MsgType::GET_CMD, GetType::ENERGY_DELIVERY}
     };
 
-    struct ServiceCodeRuntime {
+       struct ServiceCodeRuntime {
         Status::REQUEST_CODE Request;
         bool IsOutdoorExtendedThermistor{false};
+        bool IsLevValve{false};
         uint32_t SecondsBetweenCalls{0};
         std::chrono::time_point<std::chrono::steady_clock> LastAttempt{};
     };
-
-    #define MAX_SERVICE_CODE_CMD_SIZE 6
+    
+    #define MAX_SERVICE_CODE_CMD_SIZE 11
+    
     ServiceCodeRuntime serviceCodeCmdQueue[MAX_SERVICE_CODE_CMD_SIZE] = {
-        ServiceCodeRuntime{Status::REQUEST_CODE::COMPRESSOR_STARTS, false, 60*60, std::chrono::steady_clock::now() - std::chrono::seconds(60*60)},
-        ServiceCodeRuntime{Status::REQUEST_CODE::TH4_DISCHARGE_TEMP, true, 0, std::chrono::steady_clock::time_point{}},
-        ServiceCodeRuntime{Status::REQUEST_CODE::TH3_LIQUID_PIPE1_TEMP, true, 0, std::chrono::steady_clock::time_point{}},
-        ServiceCodeRuntime{Status::REQUEST_CODE::TH6_2_PHASE_PIPE_TEMP, true, 0, std::chrono::steady_clock::time_point{}},
-        //ServiceCodeRuntime{Status::REQUEST_CODE::TH32_SUCTION_PIPE_TEMP, true, 0, std::chrono::steady_clock::time_point{}},
-        //ServiceCodeRuntime{Status::REQUEST_CODE::TH8_HEAT_SINK_TEMP, true, 0, std::chrono::steady_clock::time_point{}},
-        ServiceCodeRuntime{Status::REQUEST_CODE::DISCHARGE_SUPERHEAT, true, 0, std::chrono::steady_clock::time_point{}},
-        //ServiceCodeRuntime{Status::REQUEST_CODE::SUB_COOL, true, 0, std::chrono::steady_clock::time_point{}},
-        ServiceCodeRuntime{Status::REQUEST_CODE::FAN_SPEED, false, 2*60, std::chrono::steady_clock::time_point{}}
+        // Existing service codes
+        ServiceCodeRuntime{Status::REQUEST_CODE::COMPRESSOR_STARTS, false, false, 60*60, std::chrono::steady_clock::now() - std::chrono::seconds(60*60)},
+        ServiceCodeRuntime{Status::REQUEST_CODE::TH4_DISCHARGE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
+        ServiceCodeRuntime{Status::REQUEST_CODE::TH3_LIQUID_PIPE1_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
+        ServiceCodeRuntime{Status::REQUEST_CODE::TH6_2_PHASE_PIPE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
+    
+        // Additional outdoor measurements
+        ServiceCodeRuntime{Status::REQUEST_CODE::TH32_SUCTION_PIPE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
+        ServiceCodeRuntime{Status::REQUEST_CODE::DISCHARGE_SUPERHEAT, true, false, 0, std::chrono::steady_clock::time_point{}},
+        ServiceCodeRuntime{Status::REQUEST_CODE::SUB_COOL, true, false, 0, std::chrono::steady_clock::time_point{}},
+    
+        ServiceCodeRuntime{Status::REQUEST_CODE::FAN_SPEED, false, false, 2*60, std::chrono::steady_clock::time_point{}},
+    
+        // LEV valves - queried only when LEV switch is enabled
+        ServiceCodeRuntime{Status::REQUEST_CODE::LEV_A_OPENING, false, true, 0, std::chrono::steady_clock::time_point{}},
+        ServiceCodeRuntime{Status::REQUEST_CODE::LEV_B_OPENING, false, true, 0, std::chrono::steady_clock::time_point{}},
+        ServiceCodeRuntime{Status::REQUEST_CODE::LEV_C_OPENING, false, true, 0, std::chrono::steady_clock::time_point{}}
     };
 
     bool EcodanHeatpump::dispatch_next_status_cmd()
@@ -282,6 +292,8 @@ namespace ecodan
 
                 // check if svc code should be executed
                 if (status.ReportsExtendedOutdoorUnitThermistors && request.IsOutdoorExtendedThermistor)
+                    continue;
+                if (request.IsLevValve && !levRequestCodesEnabled)
                     continue;
 
                 if (request.SecondsBetweenCalls > 0) {
