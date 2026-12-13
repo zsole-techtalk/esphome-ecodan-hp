@@ -245,7 +245,7 @@ namespace ecodan
         std::chrono::time_point<std::chrono::steady_clock> LastAttempt{};
     };
     
-    #define MAX_SERVICE_CODE_CMD_SIZE 12
+    #define MAX_SERVICE_CODE_CMD_SIZE 13
     
     ServiceCodeRuntime serviceCodeCmdQueue[MAX_SERVICE_CODE_CMD_SIZE] = {
         // Existing service codes
@@ -259,7 +259,8 @@ namespace ecodan
         ServiceCodeRuntime{Status::REQUEST_CODE::TH32_SUCTION_PIPE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
         ServiceCodeRuntime{Status::REQUEST_CODE::DISCHARGE_SUPERHEAT, true, false, 0, std::chrono::steady_clock::time_point{}},
         ServiceCodeRuntime{Status::REQUEST_CODE::SUB_COOL, true, false, 0, std::chrono::steady_clock::time_point{}},
-    
+        ServiceCodeRuntime{Status::REQUEST_CODE::T63HS_CONDENSING_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
+
         ServiceCodeRuntime{Status::REQUEST_CODE::FAN_SPEED, false, false, 2*60, std::chrono::steady_clock::time_point{}},
     
         // LEV valves - queried only when LEV switch is enabled
