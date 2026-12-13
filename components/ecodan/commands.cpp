@@ -245,7 +245,7 @@ namespace ecodan
         std::chrono::time_point<std::chrono::steady_clock> LastAttempt{};
     };
     
-    #define MAX_SERVICE_CODE_CMD_SIZE 11
+    #define MAX_SERVICE_CODE_CMD_SIZE 12
     
     ServiceCodeRuntime serviceCodeCmdQueue[MAX_SERVICE_CODE_CMD_SIZE] = {
         // Existing service codes
@@ -253,7 +253,8 @@ namespace ecodan
         ServiceCodeRuntime{Status::REQUEST_CODE::TH4_DISCHARGE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
         ServiceCodeRuntime{Status::REQUEST_CODE::TH3_LIQUID_PIPE1_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
         ServiceCodeRuntime{Status::REQUEST_CODE::TH6_2_PHASE_PIPE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
-    
+        ServiceCodeRuntime{Status::REQUEST_CODE::TH8_HEAT_SINK_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
+
         // Additional outdoor measurements
         ServiceCodeRuntime{Status::REQUEST_CODE::TH32_SUCTION_PIPE_TEMP, true, false, 0, std::chrono::steady_clock::time_point{}},
         ServiceCodeRuntime{Status::REQUEST_CODE::DISCHARGE_SUPERHEAT, true, false, 0, std::chrono::steady_clock::time_point{}},
