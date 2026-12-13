@@ -122,6 +122,13 @@ namespace ecodan
                             status.RcSubCoolTemp = res.get_int16_v2(4);
                             publish_state("sub_cool_temp", status.RcSubCoolTemp);
                         break;
+                        case Status::REQUEST_CODE::T63HS_CONDENSING_TEMP:
+                            status.RcT63hsCondensingTemp = res.get_int16_v2(4);
+                            publish_state(
+                                "t63hs_condensing_temp",
+                                status.RcT63hsCondensingTemp
+                            );
+                        break;
                         case Status::REQUEST_CODE::FAN_SPEED:
                             status.RcFanSpeedRpm = res.get_int16_v2(4);
                             publish_state("fan_speed", static_cast<float>(status.RcFanSpeedRpm));
