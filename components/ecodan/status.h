@@ -151,6 +151,7 @@ namespace ecodan
             TH33_SURFACE_TEMP = 11,
             DISCHARGE_SUPERHEAT = 12,
             SUB_COOL = 13,
+            T63HS_CONDENSING_TEMP = 14,
             FAN_SPEED = 19,
             LEV_A_OPENING = 22,
             LEV_B_OPENING = 23,
@@ -202,6 +203,7 @@ namespace ecodan
         uint16_t RcLevAOpening{0};
         uint16_t RcLevBOpening{0};
         uint16_t RcLevCOpening{0};
+        float RcT63hsCondensingTemp;
 
         // Configured thermostat
         uint8_t MasterZone1 = 0x0;
