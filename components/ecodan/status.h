@@ -140,7 +140,7 @@ namespace ecodan
             SYSTEM_ON_OFF = 0x40
         };
 
-        enum class REQUEST_CODE : int16_t 
+        enum class REQUEST_CODE : int16_t
         {
             COMPRESSOR_STARTS = 3,
             TH4_DISCHARGE_TEMP = 4,
@@ -152,9 +152,11 @@ namespace ecodan
             DISCHARGE_SUPERHEAT = 12,
             SUB_COOL = 13,
             FAN_SPEED = 19,
+            LEV_A_OPENING = 22,
+            LEV_B_OPENING = 23,
+            LEV_C_OPENING = 24,
             NONE = 0x7fff
         };
-
         // Modes
         PowerMode Power;
         OperationMode Operation = OperationMode::UNAVAILABLE;
@@ -197,6 +199,9 @@ namespace ecodan
         float RcDischargeSuperHeatTemp;
         float RcSubCoolTemp;
         uint16_t RcFanSpeedRpm;
+        uint16_t RcLevAOpening{0};
+        uint16_t RcLevBOpening{0};
+        uint16_t RcLevCOpening{0};
 
         // Configured thermostat
         uint8_t MasterZone1 = 0x0;
